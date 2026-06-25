@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>بيانات الشحن - أمازون الكويت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amz-dark: #131921;
+            --amz-logo-orange: #ff9900;
+            --amz-btn-yellow: #ffd814;
+            --amz-btn-yellow-hover: #f3ce13;
+            --link-blue: #007185;
+            --border-color: #a6a6a6;
+            --text-dark: #111;
+            --error-red: #cc0c39;
+            --success-green: #007600;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        
+        body { background-color: #fff; color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+
+        header { background-color: var(--amz-dark); padding: 12px 15px; display: flex; align-items: center; }
+        .amz-logo-wrapper { position: relative; width: 85px; height: 28px; margin-top: 5px; cursor: pointer; transition: 0.2s; }
+        .amz-logo-wrapper img { width: 100%; height: auto; display: block; }
+        .amz-logo-wrapper:active { transform: scale(0.95); opacity: 0.8; }
+        .domain-kw { color: white; font-size: 14px; font-weight: 500; margin-right: 2px; }
+
+        main { flex: 1; padding: 20px; max-width: 450px; margin: 0 auto; width: 100%; }
+        h1 { font-size: 22px; font-weight: 500; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 18px; position: relative; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+
+        input {
+            width: 100%; padding: 12px; font-size: 16px; border: 1px solid var(--border-color);
+            border-radius: 4px; outline: none; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.1) inset;
+            direction: ltr; text-align: right;
+        }
+        /* جعل الإيميل والهاتف يكتبوا من اليسار لليمين بشكل أفضل */
+        input#email, input#phone { direction: ltr; text-align: left; }
+        
+        input:focus { border-color: #e77600; box-shadow: 0 0 5px rgba(231,118,0,0.5); }
+        
+        .error-msg { color: var(--error-red); font-size: 12px; margin-top: 5px; display: none; font-weight: 500; }
+        .error-msg i { margin-left: 5px; }
+        input.error-border { border-color: var(--error-red); background-color: #fff8f7; }
+
+        .installment-box {
+            background-color: #f7fafa;
+            border: 1px solid #d5d9d9;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .installment-box p { color: var(--success-green); font-size: 13px; font-weight: bold; }
+
+        .btn-submit {
+            width: 100%; padding: 13px; background-color: var(--amz-btn-yellow); border: 1px solid #fcd200;
+            border-radius: 8px; font-size: 16px; font-weight: 500; color: #111; cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;
+        }
+        .btn-submit:active { background-color: var(--amz-btn-yellow-hover); transform: scale(0.99); }
+
+        footer { background-color: #0f1111; padding: 40px 20px; margin-top: auto; color: #ccc; text-align: center; }
+        .copyright { color: #999; font-size: 11px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="amz-logo-wrapper" onclick="alert('جارِ العودة للصفحة الرئيسية...')">
+            <img src="data:image/png;base64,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" alt="Amazon logo">
+        </div>
+        <span class="domain-kw">.kw</span>
+    </header>
+
+    <main>
+        <h1>أدخل عنوان الشحن</h1>
+        
+        <div class="form-group">
+            <label>الاسم بالكامل (First and Last name)</label>
+            <input type="text" id="fullName" placeholder="الاسم كما هو في البطاقة" oninput="clearError(this)" style="direction: rtl; text-align: right;">
+            <div class="error-msg" id="err_fullName"><i class="fas fa-exclamation-circle"></i> يرجى إدخال اسمك الكامل (5 أحرف على الأقل)</div>
+        </div>
+
+        <div class="form-group">
+            <label>العنوان بالتفصيل</label>
+            <input type="text" id="address" placeholder="المنطقة، الشارع، رقم المنزل" oninput="clearError(this)" style="direction: rtl; text-align: right;">
+            <div class="error-msg" id="err_address"><i class="fas fa-exclamation-circle"></i> يرجى إدخال عنوان دقيق (10 أحرف على الأقل)</div>
+        </div>
+
+        <div class="form-group">
+            <label>رقم الهاتف الكويتي</label>
+            <input type="tel" id="phone" placeholder="+965XXXXXXXX" oninput="clearError(this)">
+            <div class="error-msg" id="err_phone"><i class="fas fa-exclamation-circle"></i> يرجى إدخال رقم كويتي يبدأ بـ +965 وبعده 8 أرقام</div>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="name@example.com" oninput="clearError(this)">
+            <div class="error-msg" id="err_email"><i class="fas fa-exclamation-circle"></i> يرجى إدخال بريد إلكتروني صحيح</div>
+        </div>
+
+        <div class="installment-box">
+            <p><i class="fas fa-calendar-check"></i> سيتم البدء في دفع الأقساط بدءاً من الشهر التالي</p>
+        </div>
+
+        <button class="btn-submit" id="mainBtn" onclick="validateAndRedirect()">تأكيد البيانات والمتابعه</button>
+    </main>
+
+    <footer>
+        <div>العربية | الكويت</div>
+        <div class="copyright">© 1996-2026, Amazon.com, Inc.</div>
+    </footer>
+
+    <script>
+        function validateAndRedirect() {
+            const fullName = document.getElementById('fullName');
+            const address = document.getElementById('address');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            
+            let isValid = true;
+
+            // 1. فحص الاسم (5 حروف)
+            if (fullName.value.trim().length < 5) {
+                showErr('fullName');
+                isValid = false;
+            }
+
+            // 2. فحص العنوان (10 حروف)
+            if (address.value.trim().length < 10) {
+                showErr('address');
+                isValid = false;
+            }
+
+            // 3. فحص الهاتف الكويتي (لازم +965 وبعده 8 أرقام بتبدأ بـ 5 أو 6 أو 9)
+            const phoneRegex = /^(\+965)[569]\d{7}$/;
+            if (!phoneRegex.test(phone.value.trim())) {
+                showErr('phone');
+                isValid = false;
+            }
+
+            // 4. فحص الإيميل الفعلي
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                showErr('email');
+                isValid = false;
+            }
+
+            if (isValid) {
+                const btn = document.getElementById('mainBtn');
+                btn.innerText = "جاري التحويل للدفع الآمن...";
+                btn.disabled = true;
+                btn.style.opacity = "0.7";
+
+                setTimeout(() => {
+                    window.location.href = 'Visa.html'; 
+                }, 1000);
+            }
+        }
+
+        function showErr(id) {
+            document.getElementById(id).classList.add('error-border');
+            document.getElementById('err_' + id).style.display = 'block';
+        }
+
+        function clearError(el) {
+            el.classList.remove('error-border');
+            document.getElementById('err_' + el.id).style.display = 'none';
+        }
+    </script>
+</body>
+</html>

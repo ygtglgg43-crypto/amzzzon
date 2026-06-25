@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>التحقق الآمن من البطاقة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --amz-dark: #131921;
+            --amz-orange: #ff9900;
+            --btn-gold: #ffd814;
+            --btn-gold-hover: #f3ce13;
+            --text-gray: #565959;
+            --link-blue: #007185;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+        
+        body { 
+            background-color: #f3f3f3; 
+            color: #111; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            direction: rtl;
+        }
+
+        header { 
+            background-color: #fff; 
+            padding: 12px 20px; 
+            border-bottom: 1px solid #ddd; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .amz-logo { height: 22px; }
+        .bank-logos { display: flex; gap: 8px; align-items: center; }
+        .bank-logos img { height: 20px; filter: grayscale(20%); }
+
+        main { 
+            flex: 1; 
+            padding: 40px 15px; 
+            max-width: 450px; 
+            margin: 0 auto; 
+            width: 100%; 
+        }
+        
+        .otp-card { 
+            background: #fff; 
+            padding: 30px 20px; 
+            border-radius: 8px; 
+            border: 1px solid #ddd; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+        }
+
+        .otp-header { text-align: center; margin-bottom: 25px; }
+        .otp-header .lock-icon { 
+            width: 60px; height: 60px; background: #f7fafa; 
+            border-radius: 50%; display: flex; align-items: center; 
+            justify-content: center; margin: 0 auto 15px; 
+            border: 1px solid #d5d9d9;
+        }
+        .otp-header i { font-size: 28px; color: var(--amz-dark); }
+        .otp-header h1 { font-size: 19px; font-weight: bold; color: #111; }
+
+        .info-text { 
+            font-size: 14px; 
+            color: var(--text-gray); 
+            text-align: center; 
+            line-height: 1.6; 
+            margin-bottom: 30px; 
+        }
+
+        .otp-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 8px; 
+            margin-bottom: 25px; 
+            direction: ltr; 
+        }
+        .otp-input {
+            width: 45px; 
+            height: 55px; 
+            text-align: center; 
+            font-size: 22px; 
+            font-weight: bold;
+            border: 1px solid #888; 
+            border-radius: 6px; 
+            outline: none; 
+            transition: all 0.2s;
+            background: #fff;
+        }
+        .otp-input:focus { 
+            border-color: var(--amz-orange); 
+            box-shadow: 0 0 5px rgba(255,153,0,0.4); 
+            border-width: 2px;
+        }
+
+        .btn-verify {
+            width: 100%; 
+            padding: 14px; 
+            background-color: var(--btn-gold); 
+            border: 1px solid #fcd200;
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #111;
+            cursor: pointer; 
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-verify:active { transform: scale(0.98); background-color: var(--btn-gold-hover); }
+
+        .resend-section { text-align: center; font-size: 13px; color: #555; }
+        .timer { font-weight: bold; color: #c45500; font-size: 14px; }
+
+        footer { padding: 30px 10px; text-align: center; }
+        .secure-footer { 
+            display: flex; align-items: center; justify-content: center; 
+            gap: 8px; color: #666; font-size: 12px; margin-bottom: 10px;
+        }
+        .copyright { color: #999; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="amz-logo" alt="Amazon">
+        <div class="bank-logos">
+            <img src="https://i.ibb.co/yFFC84qq/Visa-Inc-logo-1992-1999-svg.png" alt="Visa">
+            <img src="https://i.ibb.co/KpL4Ff0v/Master-Card-Logo-svg.png" alt="Mastercard">
+        </div>
+    </header>
+
+    <main>
+        <div class="otp-card">
+            <div class="otp-header">
+                <div class="lock-icon"><i class="fas fa-shield-alt"></i></div>
+                <h1>التحقق من الدفع الآمن</h1>
+            </div>
+
+            <p class="info-text">
+                لقد أرسلنا رمز تحقق (OTP) في رسالة نصية إلى رقم هاتفك المسجل لدى البنك. يرجى إدخال الرمز المكون من 6 أرقام للمتابعة.
+            </p>
+
+            <div class="otp-container">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 0)" onkeydown="handleDelete(event, 0)">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 1)" onkeydown="handleDelete(event, 1)">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 2)" onkeydown="handleDelete(event, 2)">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 3)" onkeydown="handleDelete(event, 3)">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 4)" onkeydown="handleDelete(event, 4)">
+                <input type="tel" maxlength="1" class="otp-input" oninput="handleInput(this, 5)" onkeydown="handleDelete(event, 5)">
+            </div>
+
+            <button class="btn-verify" id="verifyBtn" onclick="submitOTP()">تأكيد الرمز وإتمام الدفع</button>
+
+            <div class="resend-section">
+                لم يصلك الرمز؟ إعادة الإرسال خلال <span class="timer" id="timer">03:00</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="secure-footer">
+            <i class="fas fa-lock"></i> اتصال آمن ومحمي بتشفير 256 بت
+        </div>
+        <div class="copyright">
+            © 1996-2026, Amazon.com, Inc. أو الشركات التابعة لها
+        </div>
+    </footer>
+
+    <script>
+        const otpInputs = document.querySelectorAll('.otp-input');
+
+        function handleInput(el, index) {
+            el.value = el.value.replace(/[^0-9]/g, '');
+            if (el.value.length === 1 && index < 5) {
+                otpInputs[index + 1].focus();
+            }
+        }
+
+        function handleDelete(event, index) {
+            if (event.key === "Backspace") {
+                if (otpInputs[index].value === "" && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            }
+        }
+
+        // --- التعديل هنا: التايمر يبدأ من 180 ثانية (3 دقائق) ---
+        let seconds = 180; 
+        const timerDisplay = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            let mins = Math.floor(seconds / 60);
+            let secs = seconds % 60;
+            timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                timerDisplay.innerText = "00:00";
+            }
+            seconds--;
+        }, 1000);
+
+        function submitOTP() {
+            let fullCode = "";
+            otpInputs.forEach(input => fullCode += input.value);
+
+            if (fullCode.length < 6) {
+                alert("يرجى إدخال الرمز المكون من 6 أرقام كاملاً");
+                return;
+            }
+
+            const btn = document.getElementById('verifyBtn');
+            btn.innerText = "جاري التحقق...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('تم التحقق بنجاح! تم تأكيد طلبك بنجاح.');
+                window.location.href = 'Gg2.html'; 
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
